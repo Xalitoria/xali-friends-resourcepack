@@ -1,0 +1,35 @@
+name: Build resource packs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: resource-packs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build resource pack archives
+        run: |
+          mkdir -p dist
+          for pack in vanilla nexo itemsadder; do
+            (cd "$pack" && zip -X -qr "$GITHUB_WORKSPACE/dist/friends-gui-$pack.zip" .)
+            (cd dist && sha256sum "friends-gui-$pack.zip" > "friends-gui-$pack.zip.sha256")
+          done
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: xali-friends-resourcepack-${{ github.sha }}
+          path: dist/*
+          if-no-files-found: error

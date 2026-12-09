@@ -22,3 +22,9 @@ changed. The vanilla pack is installed by hand.
 The folders are the sources. XaliFriends builds the zips from them (`./gradlew :friends:resourcepack:zipPacks`, in the Xali
 workspace), reproducibly, and its tests check that the three packs agree. The pack formats it supports are 84 to 97 (Minecraft
 26.1 to 26.3).
+
+## Downloading CI builds
+
+The **Build resource packs** workflow uploads the three zip files and their `.sha256` checksums as an Actions artifact on
+pushes to `main`, pull requests, and manual runs. Open the workflow run under **Actions** and download its artifact. This
+workflow does not create GitHub releases; the existing releases remain the download source used by XaliFriends.
